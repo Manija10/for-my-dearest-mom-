@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5eadb">
+<title>Для моей мамы ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f5eadb;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #702333;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 21px;
+  font-style: italic;
+  margin-bottom: 45px;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 185px;
+  background: #8f182b;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 15px 35px #6e263344;
+  transition: transform .5s;
+  perspective: 800px;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #b52e43;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform .8s;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: "♥";
+  position: absolute;
+  z-index: 4;
+  top: 72px;
+  left: 120px;
+  color: #f5d9b4;
+  font-size: 35px;
+  transition: opacity .3s;
+}
+
+.envelope.open::after {
+  opacity: 0;
+}
+
+.envelope-bottom {
+  position: absolute;
+  inset: 0;
+  background: #761327;
+  clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+  z-index: 2;
+}
+
+.letter {
+  position: fixed;
+  z-index: 10;
+  width: min(90%, 390px);
+  max-height: 78vh;
+  overflow-y: auto;
+  background: #fffaf0;
+  padding: 28px 23px;
+  border: 1px solid #d9bda1;
+  border-radius: 8px;
+  box-shadow: 0 15px 50px #4b182633;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(100px) scale(.8);
+  transition: all 1s ease;
+  text-align: left;
+  line-height: 1.85;
+}
+
+.letter.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.letter h2 {
+  text-align: center;
+  color: #8f182b;
+  font-style: italic;
+  font-size: 23px;
+}
+
+.letter p {
+  font-size: 16px;
+  white-space: pre-line;
+}
+
+.signature {
+  text-align: right;
+  color: #8f182b;
+  font-style: italic;
+}
+
+.close {
+  display: block;
+  margin: 20px auto 0;
+  background: #8f182b;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #a51e39;
+  pointer-events: none;
+  animation: floatUp 5s linear forwards;
+  z-index: 20;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="subtitle">
+    Мамочка, это письмо только для тебя... ❤️
+  </div>
+
+  <div class="envelope" id="envelope"
+       onclick="openLetter()">
+    <div class="envelope-bottom"></div>
+  </div>
+
+  <p id="hint">Нажми на конверт, мамочка 💌</p>
+
+</div>
+
+<div class="letter" id="letter">
+
+<h2>Моя дорогая мамочка ❤️</h2>
+
+<p>Я очень сильно сожалею о том, что огорчала тебя и заставляла плакать. Мне искренне жаль, что я не всегда была такой хорошей дочерью, какой ты заслуживаешь, и порой вела себя неправильно. Прости меня, пожалуйста, мамочка.
+
+Если сможешь, прости меня. Я обещаю постараться больше не повторять своих ошибок.
+
+Знаешь, когда ты расстраиваешься или плачешь, у меня тоже болит сердце. Мне очень тяжело видеть твои слёзы, потому что меньше всего на свете я хочу причинять тебе боль.
+
+Я решила написать тебе это письмо, потому что есть вещи, о которых мне сложно говорить вслух. Мне не хватает смелости сказать всё это тебе в лицо, я стесняюсь и не могу подобрать нужные слова. Поэтому я решила выразить свои чувства здесь, в этом маленьком письме.
+
+Мамочка, пожалуйста, больше не плачь из-за нас. Не переживай и не расстраивайся так сильно из-за своих детей. Ты заслуживаешь спокойствия, счастья и только самых добрых моментов.
+
+Прости нас за все переживания, которые мы тебе доставляем. Я очень постараюсь, чтобы у тебя было как можно больше поводов улыбаться, а не плакать.
+
+Я очень тебя люблю, мамочка. И, пожалуйста, никогда не сомневайся в этом. ❤️</p>
+
+<div class="signature">
+Твоя дочь ❤️
+</div>
+
+<button class="close" onclick="closeLetter()">
+С любовью ❤️
+</button>
+
+</div>
+
+<script>
+
+function openLetter() {
+
+  document.getElementById("envelope")
+    .classList.add("open");
+
+  setTimeout(() => {
+
+    document.getElementById("letter")
+      .classList.add("show");
+
+    document.getElementById("hint")
+      .style.display = "none";
+
+    hearts();
+
+  }, 650);
+}
+
+function closeLetter() {
+
+  document.getElementById("letter")
+    .classList.remove("show");
+
+  document.getElementById("envelope")
+    .classList.remove("open");
+
+  document.getElementById("hint")
+    .style.display = "block";
+}
+
+function hearts() {
+
+  let count = 0;
+
+  let interval = setInterval(() => {
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+      Math.random() > 0.5 ? "♥" : "♡";
+
+    heart.style.left =
+      Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+      (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+
+    count++;
+
+    if (count >= 35) {
+      clearInterval(interval);
+    }
+
+  }, 180);
+}
+
+</script>
+
+</body>
+</html>
